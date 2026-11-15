@@ -1,0 +1,14 @@
+<h1 [style.color]="title | titleColorPipe">{{ title | uppercase }}</h1>
+
+<button (click)="rename()">Renommer</button>
+<button (click)="delete()" [disabled]="!canDelete">Supprimer</button>
+
+@if (tasks.length === 0) {
+    <p class="empty">Aucune tache pour l'instant</p>
+} @else {
+    <ul>
+        @for (task of tasks; track task.id) {
+            <li [style.color]="task.title | titleColorPipe">{{ task.title | uppercase }} - {{ task.dueDate | date:'dd/MM/yyyy' }}</li>
+        }
+    </ul>
+}
