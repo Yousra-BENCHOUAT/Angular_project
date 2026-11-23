@@ -2,12 +2,16 @@
 
 <button (click)="rename()">Renommer</button>
 <button (click)="delete()" [disabled]="!canDelete">Supprimer</button>
+<button (click)="add()">Ajouter une tâche</button>
+<button (click)="clear()">Vider la liste</button>
 
-@if (tasks.length === 0) {
+<p>{{ count() }} tâche(s)</p>
+
+@if (count() === 0) {
     <p class="empty">Aucune tache pour l'instant</p>
 } @else {
     <ul>
-        @for (task of tasks; track task.id) {
+        @for (task of tasks(); track task.id) {
             <li [style.color]="task.title | titleColorPipe">{{ task.title | uppercase }} - {{ task.dueDate | date:'dd/MM/yyyy' }}</li>
         }
     </ul>

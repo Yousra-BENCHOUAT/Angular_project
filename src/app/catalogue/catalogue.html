@@ -1,0 +1,18 @@
+<header>
+  <h2>Catalogue</h2>
+  <p>{{ produits().length }} produit(s) - Total : {{ total() }} DH</p>
+</header>
+
+@if (produits().length === 0) {
+  <p>Le catalogue est vide</p>
+} @else {
+  <section>
+    @for (p of produits(); track p.id) {
+      <!-- [ ] = données vers l'enfant ; ( ) = événement venant de l'enfant -->
+      <app-produit-card
+        [produit]="p"
+        (supprime)="supprimer($event)"
+      />
+    }
+  </section>
+}
