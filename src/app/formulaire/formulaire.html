@@ -1,0 +1,18 @@
+<h2>Formulaire</h2>
+
+<input
+  type="email"
+  placeholder="Email"
+  [value]="email()"
+  (input)="email.set($any($event.target).value)"
+/>
+
+<input
+  type="text"
+  placeholder="Nom"
+  [value]="nom()"
+  (input)="nom.set($any($event.target).value)"
+/>
+
+<p>Email : {{ email() }}</p>
+<p>Nom : {{ nom() }}</p>

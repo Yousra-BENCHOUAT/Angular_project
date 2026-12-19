@@ -5,12 +5,13 @@ import { AboutPage } from './about-page/about-page';
 import { Header } from './header/header';
 import { Courses } from './courses/courses';
 import { Catalogue } from './catalogue/catalogue';
+import { Formulaire } from './formulaire/formulaire';
 
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HomePage, AboutPage, Header, Courses, Catalogue],
+  imports: [RouterOutlet, HomePage, AboutPage, Header, Courses, Catalogue, Formulaire],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
